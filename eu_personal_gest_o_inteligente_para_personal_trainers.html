@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="premium" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eu! Personal — Sua rotina de personal, em perfeita ordem.</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       SISTEMA DE 3 TEMAS REAIS DO EU! PERSONAL
+       1. Premium (Padrão): Quiet Luxury — Champagne com Preto (ZERO dourado)
+       2. Clássico: Verde Esmeralda / Floresta limpo e elegante
+       3. Jovem: Vibrante e Energético (Índigo, Coral, Violeta)
+       ========================================================================== */
+    :root,
+    [data-theme="premium"] {
+      --bg-base: #F7F3EC;
+      --bg-subtle: #EFE9DE;
+      --text-primary: #111111;
+      --text-secondary: #484642;
+      --text-muted: #78746C;
+
+      --accent-1: #141414;
+      --accent-2: #2C2C2C;
+      --accent-gradient: linear-gradient(135deg, #141414 0%, #2C2C2C 100%);
+      --accent-soft: rgba(20, 20, 20, 0.07);
+      --accent-glow: rgba(20, 20, 20, 0.16);
+      --btn-text: #FAF7F2;
+
+      --glass-bg: rgba(255, 253, 249, 0.72);
+      --glass-bg-strong: rgba(255, 253, 249, 0.88);
+      --glass-border: rgba(17, 17, 19, 0.10);
+      --glass-border-hover: rgba(17, 17, 19, 0.28);
+      --glass-highlight: rgba(255, 255, 255, 0.85);
+      --glass-shadow: 0 22px 50px -20px rgba(17, 17, 19, 0.12);
+
+      --orb-1: rgba(229, 220, 203, 0.90);
+      --orb-2: rgba(250, 247, 242, 0.95);
+      --orb-3: rgba(214, 203, 184, 0.65);
+
+      --phone-bezel: #111113;
+      --phone-bg: #F6F2EA;
+      --phone-card: rgba(255, 253, 249, 0.92);
+      --phone-border: rgba(17, 17, 19, 0.08);
+
+      --ok-bg: rgba(22, 101, 52, 0.10);
+      --ok-text: #166534;
+      --warn-bg: rgba(120, 113, 108, 0.14);
+      --warn-text: #44403C;
+      --bad-bg: rgba(185, 28, 28, 0.10);
+      --bad-text: #991B1B;
+    }
+
+    [data-theme="classico"] {
+      --bg-base: #F2F8F5;
+      --bg-subtle: #E6F3EC;
+      --text-primary: #0F172A;
+      --text-secondary: #334E47;
+      --text-muted: #5C7C71;
+
+      --accent-1: #0F766E;
+      --accent-2: #10B981;
+      --accent-gradient: linear-gradient(135deg, #0F766E 0%, #10B981 100%);
+      --accent-soft: rgba(15, 118, 110, 0.10);
+      --accent-glow: rgba(15, 118, 110, 0.22);
+      --btn-text: #FFFFFF;
+
+      --glass-bg: rgba(255, 255, 255, 0.74);
+      --glass-bg-strong: rgba(255, 255, 255, 0.90);
+      --glass-border: rgba(5, 150, 105, 0.14);
+      --glass-border-hover: rgba(5, 150, 105, 0.36);
+      --glass-highlight: rgba(255, 255, 255, 0.92);
+      --glass-shadow: 0 22px 50px -20px rgba(6, 95, 70, 0.13);
+
+      --orb-1: rgba(167, 243, 208, 0.70);
+      --orb-2: rgba(110, 231, 183, 0.45);
+      --orb-3: rgba(209, 250, 229, 0.85);
+
+      --phone-bezel: #0A221B;
+      --phone-bg: #F3F9F6;
+      --phone-card: rgba(255, 255, 255, 0.94);
+      --phone-border: rgba(5, 150, 105, 0.11);
+
+      --ok-bg: rgba(5, 150, 105, 0.13);
+      --ok-text: #047857;
+      --warn-bg: rgba(217, 119, 6, 0.12);
+      --warn-text: #B45309;
+      --bad-bg: rgba(220, 38, 38, 0.10);
+      --bad-text: #B91C1C;
+    }
+
+    [data-theme="jovem"] {
+      --bg-base: #F8F7FF;
+      --bg-subtle: #EFEDFF;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+
+      --accent-1: #4F46E5;
+      --accent-2: #F97316;
+      --accent-gradient: linear-gradient(135deg, #4F46E5 0%, #7C3AED 52%, #F97316 100%);
+      --accent-soft: rgba(79, 70, 229, 0.10);
+      --accent-glow: rgba(79, 70, 229, 0.25);
+      --btn-text: #FFFFFF;
+
+      --glass-bg: rgba(255, 255, 255, 0.76);
+      --glass-bg-strong: rgba(255, 255, 255, 0.92);
+      --glass-border: rgba(79, 70, 229, 0.14);
+      --glass-border-hover: rgba(236, 72, 153, 0.38);
+      --glass-highlight: rgba(255, 255, 255, 0.95);
+      --glass-shadow: 0 22px 50px -20px rgba(79, 70, 229, 0.15);
+
+      --orb-1: rgba(99, 102, 241, 0.26);
+      --orb-2: rgba(249, 115, 22, 0.22);
+      --orb-3: rgba(236, 72, 153, 0.20);
+
+      --phone-bezel: #0F172A;
+      --phone-bg: #F7F8FF;
+      --phone-card: rgba(255, 255, 255, 0.96);
+      --phone-border: rgba(15, 23, 42, 0.08);
+
+      --ok-bg: rgba(16, 185, 129, 0.14);
+      --ok-text: #059669;
+      --warn-bg: rgba(249, 115, 22, 0.14);
+      --warn-text: #EA580C;
+      --bad-bg: rgba(239, 68, 68, 0.12);
+      --bad-text: #DC2626;
+    }
+
+    /* ==========================================================================
+       BASE & TRANSIÇÕES FLUIDAS
+       ========================================================================== */
+    * { box-sizing: border-box; }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                  color 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* ==========================================================================
+       FUNDO VIVO: ORBS ORGÂNICOS EM MOVIMENTO CONTÍNUO
+       ========================================================================== */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(95px);
+      transition: background 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .orb-1 {
+      width: 52vw; height: 52vw; max-width: 720px; max-height: 720px;
+      top: -14%; left: -10%;
+      background: radial-gradient(circle, var(--orb-1) 0%, transparent 70%);
+      animation: floatOrb1 18s ease-in-out infinite alternate;
+    }
+
+    .orb-2 {
+      width: 48vw; height: 48vw; max-width: 660px; max-height: 660px;
+      top: 26%; right: -12%;
+      background: radial-gradient(circle, var(--orb-2) 0%, transparent 70%);
+      animation: floatOrb2 22s ease-in-out infinite alternate;
+    }
+
+    .orb-3 {
+      width: 46vw; height: 46vw; max-width: 620px; max-height: 620px;
+      bottom: -16%; left: 22%;
+      background: radial-gradient(circle, var(--orb-3) 0%, transparent 70%);
+      animation: floatOrb3 24s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatOrb1 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(6%, 8%) scale(1.08); }
+    }
+    @keyframes floatOrb2 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-8%, 6%) scale(1.1); }
+    }
+    @keyframes floatOrb3 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(5%, -7%) scale(1.06); }
+    }
+
+    /* ==========================================================================
+       GLASSMORPHISM & TILT 3D + CURSOR SPOTLIGHT
+       ========================================================================== */
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow), inset 0 1px 0 0 var(--glass-highlight);
+      transition: background-color 0.55s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .glass-strong {
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow), inset 0 1px 0 0 var(--glass-highlight);
+      transition: background-color 0.55s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .bento-card {
+      position: relative;
+      overflow: hidden;
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease,
+                  background-color 0.55s ease;
+    }
+
+    .bento-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(460px circle at var(--mouse-x, 50%) var(--mouse-y, 0%), var(--accent-soft), transparent 48%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .bento-card:hover {
+      border-color: var(--glass-border-hover);
+    }
+
+    .bento-card:hover::before {
+      opacity: 1;
+    }
+
+    /* ==========================================================================
+       GRADIENTES, BOTÕES & PÍLULAS FLUTUANTES
+       ========================================================================== */
+    .text-gradient {
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .btn-primary {
+      background: var(--accent-gradient);
+      color: var(--btn-text);
+      box-shadow: 0 14px 30px -10px var(--accent-glow);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.25s ease,
+                  filter 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 20px 38px -10px var(--accent-glow);
+      filter: brightness(1.06);
+    }
+
+    .btn-primary:active { transform: translateY(0) scale(0.98); }
+
+    .btn-glass {
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-primary);
+      backdrop-filter: blur(16px);
+      transition: all 0.25s ease;
+    }
+
+    .btn-glass:hover {
+      border-color: var(--glass-border-hover);
+      background: var(--accent-soft);
+      transform: translateY(-2px);
+    }
+
+    @keyframes levitateA {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-9px); }
+    }
+    @keyframes levitateB {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(8px); }
+    }
+    .float-pill-1 { animation: levitateA 5.5s ease-in-out infinite; }
+    .float-pill-2 { animation: levitateB 6.2s ease-in-out infinite; }
+    .float-pill-3 { animation: levitateA 7s ease-in-out infinite 0.8s; }
+
+    /* ==========================================================================
+       SMARTPHONE MOCKUP REALISTA
+       ========================================================================== */
+    .phone-frame {
+      background: var(--phone-bezel);
+      padding: 10px;
+      border-radius: 46px;
+      box-shadow: 0 34px 74px -22px rgba(0, 0, 0, 0.38),
+                  0 0 0 1px rgba(255, 255, 255, 0.14);
+      transition: background-color 0.55s ease, box-shadow 0.55s ease;
+    }
+
+    .phone-screen {
+      background-color: var(--phone-bg);
+      border-radius: 36px;
+      overflow: hidden;
+      transition: background-color 0.55s ease;
+    }
+
+    .phone-card {
+      background: var(--phone-card);
+      border: 1px solid var(--phone-border);
+      transition: background-color 0.4s ease, border-color 0.4s ease, transform 0.25s ease;
+    }
+
+    /* Transição suave das telas da Vitrine */
+    .showcase-fade {
+      animation: showcaseIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes showcaseIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* ==========================================================================
+       SCROLL REVEAL COM STAGGER (BLUR + TRANSLATE + SCALE)
+       ========================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px) scale(0.98);
+      filter: blur(4px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+
+    .delay-1 { transition-delay: 80ms; }
+    .delay-2 { transition-delay: 160ms; }
+    .delay-3 { transition-delay: 240ms; }
+    .delay-4 { transition-delay: 320ms; }
+
+    /* Barras de gráfico animadas */
+    @keyframes growBar {
+      from { transform: scaleY(0); }
+      to { transform: scaleY(1); }
+    }
+    .bar-anim {
+      transform-origin: bottom;
+      animation: growBar 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+
+<body class="antialiased">
+  <!-- Orbs Orgânicos Animados -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- ========================================================================
+       1. NAVBAR FIXA EM GLASSMORPHISM
+       ======================================================================== -->
+  <header class="fixed top-0 left-0 right-0 z-50 px-4 sm:px-6 pt-3.5">
+    <nav class="max-w-7xl mx-auto glass-strong rounded-2xl px-4 sm:px-5 py-2.5 flex items-center justify-between gap-3">
+      <!-- Logo -->
+      <a href="#topo" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-8 h-8 rounded-xl flex items-center justify-center font-display font-extrabold text-xs shadow-sm"
+             style="background: var(--accent-gradient); color: var(--btn-text);">
+          Eu!
+        </div>
+        <span class="font-display font-bold text-base sm:text-lg tracking-tight">
+          Eu! <span class="text-gradient">Personal</span>
+        </span>
+      </a>
+
+      <!-- Links Âncora -->
+      <div class="hidden lg:flex items-center gap-6 text-sm font-medium" style="color: var(--text-secondary);">
+        <a href="#problema" class="hover:opacity-100 opacity-85 transition-opacity">O Problema</a>
+        <a href="#telas" class="hover:opacity-100 opacity-85 transition-opacity">Telas do App</a>
+        <a href="#funcionalidades" class="hover:opacity-100 opacity-85 transition-opacity">Funcionalidades</a>
+        <a href="#comecar" class="hover:opacity-100 opacity-85 transition-opacity">Na Prática</a>
+      </div>
+
+      <!-- Seletor Pílula dos 3 Temas + CTA -->
+      <div class="flex items-center gap-2.5">
+        <div class="hidden sm:flex items-center p-1 rounded-full glass text-[11px] font-semibold gap-0.5" role="group" aria-label="Escolher tema">
+          <button type="button" onclick="setTheme('premium')" data-nav-theme="premium"
+                  class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full transition-all cursor-pointer">
+            <span class="w-2.5 h-2.5 rounded-full border border-black/30" style="background: linear-gradient(135deg, #F4EFE6 50%, #111113 50%);"></span>
+            Premium
+          </button>
+          <button type="button" onclick="setTheme('classico')" data-nav-theme="classico"
+                  class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full transition-all cursor-pointer">
+            <span class="w-2.5 h-2.5 rounded-full" style="background: #059669;"></span>
+            Clássico
+          </button>
+          <button type="button" onclick="setTheme('jovem')" data-nav-theme="jovem"
+                  class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full transition-all cursor-pointer">
+            <span class="w-2.5 h-2.5 rounded-full" style="background: linear-gradient(135deg, #4F46E5, #F97316);"></span>
+            Jovem
+          </button>
+        </div>
+
+        <button type="button" onclick="openModal()" class="hidden md:inline-flex items-center px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold btn-primary cursor-pointer">
+          Quero testar
+        </button>
+
+        <!-- Menu Mobile -->
+        <button type="button" id="mobileMenuBtn" aria-label="Abrir menu" class="lg:hidden p-2 rounded-xl glass">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Dropdown Mobile -->
+    <div id="mobileMenu" class="hidden lg:hidden max-w-7xl mx-auto mt-2 glass-strong rounded-2xl p-4 space-y-3 text-sm font-medium">
+      <div class="flex flex-col gap-1">
+        <a href="#problema" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-xl hover:bg-black/5">O Problema</a>
+        <a href="#telas" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-xl hover:bg-black/5">Telas do App</a>
+        <a href="#funcionalidades" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-xl hover:bg-black/5">Funcionalidades</a>
+        <a href="#comecar" onclick="toggleMobileMenu()" class="px-3 py-2 rounded-xl hover:bg-black/5">Na Prática</a>
+      </div>
+      <div class="pt-2 border-t flex items-center justify-between gap-2" style="border-color: var(--glass-border);">
+        <span class="text-xs" style="color: var(--text-muted);">Tema:</span>
+        <div class="flex items-center p-1 rounded-full glass text-[11px] font-semibold gap-0.5">
+          <button type="button" onclick="setTheme('premium')" data-nav-theme="premium" class="px-2.5 py-1 rounded-full">Premium</button>
+          <button type="button" onclick="setTheme('classico')" data-nav-theme="classico" class="px-2.5 py-1 rounded-full">Clássico</button>
+          <button type="button" onclick="setTheme('jovem')" data-nav-theme="jovem" class="px-2.5 py-1 rounded-full">Jovem</button>
+        </div>
+      </div>
+      <button type="button" onclick="toggleMobileMenu(); openModal();" class="w-full py-2.5 rounded-xl font-semibold btn-primary">
+        Quero testar
+      </button>
+    </div>
+  </header>
+
+  <main id="topo" class="pt-28 sm:pt-36">
+    <!-- ======================================================================
+         2. HERO SECTION (SPLIT LAYOUT + SMARTPHONE 100% INTERATIVO + PÍLULAS)
+         ====================================================================== -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 pb-16 lg:pb-24">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <!-- Esquerda: Copy -->
+        <div class="lg:col-span-6 space-y-6 text-center lg:text-left reveal visible">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass text-xs font-semibold" style="color: var(--text-primary);">
+            <span class="w-2 h-2 rounded-full" style="background: var(--accent-gradient);"></span>
+            Gestão inteligente para Personal Trainers
+          </div>
+
+          <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.4rem] leading-[1.08] tracking-tight">
+            Sua rotina de personal, em <span class="text-gradient">perfeita ordem.</span>
+          </h1>
+
+          <p class="text-base sm:text-lg leading-relaxed max-w-xl mx-auto lg:mx-0" style="color: var(--text-secondary);">
+            Agenda, alunos, reposições e financeiro reunidos em um só lugar — para deixar planilhas, mensagens perdidas e anotações de cabeça no passado, com leveza e clareza.
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+            <button type="button" onclick="openModal()" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl font-semibold text-sm sm:text-base btn-primary inline-flex items-center justify-center gap-2 cursor-pointer">
+              Começar gratuitamente
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+            <a href="#telas" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl font-semibold text-sm sm:text-base btn-glass inline-flex items-center justify-center">
+              Ver telas por dentro
+            </a>
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-x-5 gap-y-2 text-xs sm:text-sm font-medium" style="color: var(--text-muted);">
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4" style="color: var(--ok-text);" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              Sem planilhas
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4" style="color: var(--ok-text);" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              Sem remarcação perdida no WhatsApp
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <svg class="w-4 h-4" style="color: var(--ok-text);" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              Financeiro sempre claro
+            </span>
+          </div>
+        </div>
+
+        <!-- Direita: Smartphone Interativo + 3 Pílulas Flutuantes -->
+        <div class="lg:col-span-6 relative flex flex-col items-center justify-center py-4">
+          <!-- Pílula Flutuante 1 -->
+          <div class="hidden xl:flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl glass-strong absolute -left-4 top-14 z-20 float-pill-1">
+            <span class="w-7 h-7 rounded-xl flex items-center justify-center text-xs font-bold" style="background: var(--ok-bg); color: var(--ok-text);">✓</span>
+            <div class="text-left">
+              <p class="text-[11px] font-bold leading-tight">Reposição encaixada</p>
+              <p class="text-[10px]" style="color: var(--text-muted);">Qui • 16:00 — Bruno A.</p>
+            </div>
+          </div>
+
+          <!-- Pílula Flutuante 2 -->
+          <div class="hidden xl:flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl glass-strong absolute -right-4 top-32 z-20 float-pill-2">
+            <span class="w-7 h-7 rounded-xl flex items-center justify-center text-xs font-bold" style="background: var(--accent-soft); color: var(--accent-1);">R$</span>
+            <div class="text-left">
+              <p class="text-[11px] font-bold leading-tight">Mensalidade paga</p>
+              <p class="text-[10px]" style="color: var(--text-muted);">Camila S. • R$ 720</p>
+            </div>
+          </div>
+
+          <!-- Pílula Flutuante 3 -->
+          <div class="hidden xl:flex items-center gap-2.5 px-3.5 py-2.5 rounded-2xl glass-strong absolute -left-2 bottom-20 z-20 float-pill-3">
+            <span class="w-7 h-7 rounded-xl flex items-center justify-center text-xs font-bold" style="background: var(--accent-gradient); color: var(--btn-text);">✓</span>
+            <div class="text-left">
+              <p class="text-[11px] font-bold leading-tight">Agenda do dia em dia</p>
+              <p class="text-[10px]" style="color: var(--text-muted);">Tudo em 1 só tela</p>
+            </div>
+          </div>
+
+          <!-- Smartphone Mockup -->
+          <div class="phone-frame w-[316px] sm:w-[346px] relative z-10">
+            <div class="phone-screen h-[600px] flex flex-col justify-between">
+              <!-- Barra de Status + Dynamic Island -->
+              <div class="px-6 pt-3 pb-2 flex items-center justify-between text-[11px] font-semibold" style="color: var(--text-secondary);">
+                <span>09:41</span>
+                <div class="w-24 h-5 rounded-full bg-black"></div>
+                <span>5G • 100%</span>
+              </div>
+
+              <!-- Conteúdo Interativo da Aba -->
+              <div id="heroPhoneContent" class="flex-1 px-4 py-2 overflow-y-auto no-scrollbar space-y-2.5">
+                <!-- Renderizado via JS -->
+              </div>
+
+              <!-- Bottom Navigation -->
+              <div class="px-2.5 py-2.5 border-t" style="border-color: var(--phone-border); background: var(--glass-bg-strong);">
+                <div class="grid grid-cols-4 gap-1">
+                  <button type="button" onclick="setHeroTab('agenda')" data-hero-tab="agenda"
+                          class="flex flex-col items-center gap-1 py-1.5 rounded-xl text-[10px] font-semibold transition-all cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    Agenda
+                  </button>
+                  <button type="button" onclick="setHeroTab('encaixe')" data-hero-tab="encaixe"
+                          class="flex flex-col items-center gap-1 py-1.5 rounded-xl text-[10px] font-semibold transition-all cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    Encaixe
+                  </button>
+                  <button type="button" onclick="setHeroTab('alunos')" data-hero-tab="alunos"
+                          class="flex flex-col items-center gap-1 py-1.5 rounded-xl text-[10px] font-semibold transition-all cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    Alunos
+                  </button>
+                  <button type="button" onclick="setHeroTab('financeiro')" data-hero-tab="financeiro"
+                          class="flex flex-col items-center gap-1 py-1.5 rounded-xl text-[10px] font-semibold transition-all cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    Financeiro
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <p class="mt-3.5 text-xs font-medium text-center" style="color: var(--text-muted);">
+            Interaja com o app acima: conclua aulas, encaixe reposições, busque alunos ou dê baixa em pagamentos.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         BARRA DE CONTADORES ANIMADOS
+         ====================================================================== -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 pb-16 reveal">
+      <div class="glass rounded-3xl p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center divide-y sm:divide-y-0 sm:divide-x" style="border-color: var(--glass-border);">
+        <div class="pt-2 sm:pt-0">
+          <p class="font-display font-extrabold text-3xl sm:text-4xl text-gradient">
+            <span class="counter" data-target="0" data-prefix="" data-suffix="">0</span>
+          </p>
+          <p class="text-xs sm:text-sm font-medium mt-1" style="color: var(--text-secondary);">Planilhas manuais para atualizar</p>
+        </div>
+        <div class="pt-5 sm:pt-0">
+          <p class="font-display font-extrabold text-3xl sm:text-4xl text-gradient">
+            <span class="counter" data-target="100" data-prefix="" data-suffix="%">0%</span>
+          </p>
+          <p class="text-xs sm:text-sm font-medium mt-1" style="color: var(--text-secondary);">Da sua agenda e financeiro no bolso</p>
+        </div>
+        <div class="pt-5 sm:pt-0">
+          <p class="font-display font-extrabold text-3xl sm:text-4xl text-gradient">
+            <span class="counter" data-target="10" data-prefix="< " data-suffix="s">&lt; 0s</span>
+          </p>
+          <p class="text-xs sm:text-sm font-medium mt-1" style="color: var(--text-secondary);">Para remarcar ou encaixar uma aula</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. SEÇÃO "ANTES VS. DEPOIS" (FIM DA DESORGANIZAÇÃO)
+         ====================================================================== -->
+    <section id="problema" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+      <div class="text-center max-w-2xl mx-auto mb-12 space-y-3 reveal">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full glass" style="color: var(--accent-1);">
+          Mais clareza na rotina
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-[2.65rem] tracking-tight">
+          Do improviso à <span class="text-gradient">clareza no dia a dia</span>
+        </h2>
+        <p class="text-sm sm:text-base" style="color: var(--text-secondary);">
+          Sua mente foi feita para entregar excelência aos seus alunos — não para tentar lembrar de cabeça quem desmarcou ou quem está com a mensalidade atrasada.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Antes -->
+        <div class="glass rounded-3xl p-7 sm:p-9 space-y-6 reveal delay-1">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" style="background: var(--bad-bg); color: var(--bad-text);">Antes</span>
+            <h3 class="font-display font-bold text-xl sm:text-2xl mt-2.5">A rotina no improviso</h3>
+          </div>
+          <ul class="space-y-4 text-sm sm:text-[15px]" style="color: var(--text-secondary);">
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold" style="background: var(--bad-bg); color: var(--bad-text);">✕</span>
+              <span>Planilhas espalhadas que você começa animado e abandona na primeira semana corrida.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold" style="background: var(--bad-bg); color: var(--bad-text);">✕</span>
+              <span>Conversas perdidas no WhatsApp tentando descobrir qual dia o aluno desmarcou ou pediu reposição.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold" style="background: var(--bad-bg); color: var(--bad-text);">✕</span>
+              <span>Esquecer de cobrar mensalidades vencidas ou ficar na dúvida de quem já fez o Pix.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold" style="background: var(--bad-bg); color: var(--bad-text);">✕</span>
+              <span>Dor de cabeça toda semana para caçar um horário livre e encaixar uma reposição sem dar choque.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Depois -->
+        <div class="glass-strong rounded-3xl p-7 sm:p-9 space-y-6 reveal delay-2" style="border-color: var(--glass-border-hover);">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full" style="background: var(--ok-bg); color: var(--ok-text);">Depois</span>
+            <h3 class="font-display font-bold text-xl sm:text-2xl mt-2.5">A rotina com o Eu! Personal</h3>
+          </div>
+          <ul class="space-y-4 text-sm sm:text-[15px]" style="color: var(--text-primary);">
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold" style="background: var(--ok-bg); color: var(--ok-text);">✓</span>
+              <span>Agenda visual clara no celular para consultar seus horários do dia e da semana em segundos.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold" style="background: var(--ok-bg); color: var(--ok-text);">✓</span>
+              <span>Registro organizado de faltas, motivos e saldo de reposições de cada aluno — zero improviso.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold" style="background: var(--ok-bg); color: var(--ok-text);">✓</span>
+              <span>Encaixe rápido nas janelas vagas da sua grade sem risco de marcar dois alunos no mesmo horário.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold" style="background: var(--ok-bg); color: var(--ok-text);">✓</span>
+              <span>Visão imediata de quem pagou, quem vence hoje e quanto ainda vai entrar no mês.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. VITRINE INTERATIVA "POR DENTRO DAS TELAS DO APP" (5 TELAS RICAS)
+         ====================================================================== -->
+    <section id="telas" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+        <div class="max-w-2xl space-y-3">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full glass" style="color: var(--accent-1);">
+            Por dentro das telas
+          </span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-[2.65rem] tracking-tight">
+            Veja como cada tela simplifica o <span class="text-gradient">seu dia</span>
+          </h2>
+        </div>
+
+        <!-- Barra discreta de tema na vitrine -->
+        <div class="flex items-center gap-2 self-start md:self-auto">
+          <span class="text-xs font-medium" style="color: var(--text-muted);">Visualizar no tema:</span>
+          <div class="flex items-center p-1 rounded-full glass text-[11px] font-semibold">
+            <button type="button" onclick="setTheme('premium')" data-showcase-theme="premium" class="px-2.5 py-1 rounded-full cursor-pointer transition-all">Premium</button>
+            <button type="button" onclick="setTheme('classico')" data-showcase-theme="classico" class="px-2.5 py-1 rounded-full cursor-pointer transition-all">Clássico</button>
+            <button type="button" onclick="setTheme('jovem')" data-showcase-theme="jovem" class="px-2.5 py-1 rounded-full cursor-pointer transition-all">Jovem</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Abas Superiores das 5 Telas -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-6 reveal">
+        <button type="button" onclick="setShowcase('agenda')" data-showcase-tab="agenda"
+                class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all cursor-pointer glass">
+          1. Agenda Inteligente
+        </button>
+        <button type="button" onclick="setShowcase('reposicao')" data-showcase-tab="reposicao"
+                class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all cursor-pointer glass">
+          2. Reposição & Encaixe
+        </button>
+        <button type="button" onclick="setShowcase('alunos')" data-showcase-tab="alunos"
+                class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all cursor-pointer glass">
+          3. Cadastro de Alunos
+        </button>
+        <button type="button" onclick="setShowcase('financeiro')" data-showcase-tab="financeiro"
+                class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all cursor-pointer glass">
+          4. Financeiro Descomplicado
+        </button>
+        <button type="button" onclick="setShowcase('rotina')" data-showcase-tab="rotina"
+                class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold whitespace-nowrap transition-all cursor-pointer glass">
+          5. Rotina & Deslocamento
+        </button>
+      </div>
+
+      <!-- Painel Principal da Vitrine -->
+      <div class="glass-strong rounded-[2rem] p-6 sm:p-10 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center reveal">
+        <!-- Texto Explicativo Sincronizado -->
+        <div id="showcaseInfo" class="lg:col-span-5 space-y-5">
+          <!-- Renderizado via JS -->
+        </div>
+
+        <!-- Mockup Grande da Tela Selecionada -->
+        <div class="lg:col-span-7 flex justify-center">
+          <div id="showcaseMockup" class="w-full max-w-[460px] phone-card rounded-3xl p-5 sm:p-6 shadow-xl">
+            <!-- Renderizado via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. BENTO GRID DE FUNCIONALIDADES (TILT 3D + CURSOR SPOTLIGHT)
+         ====================================================================== -->
+    <section id="funcionalidades" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+      <div class="text-center max-w-2xl mx-auto mb-12 space-y-3 reveal">
+        <span class="inline-block text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full glass" style="color: var(--accent-1);">
+          Tudo no seu controle
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-[2.65rem] tracking-tight">
+          Pensado para a rotina real do <span class="text-gradient">Personal Trainer</span>
+        </h2>
+        <p class="text-sm sm:text-base" style="color: var(--text-secondary);">
+          Recursos objetivos para você organizar horários, reposições, alunos e cobranças entre um atendimento e outro.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-6 gap-5">
+        <!-- Card 1: Agenda visual sem bagunça -->
+        <div class="md:col-span-3 glass rounded-3xl p-7 bento-card flex flex-col justify-between gap-6 reveal delay-1">
+          <div class="space-y-3">
+            <div class="w-11 h-11 rounded-2xl flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent-1);">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-xl sm:text-2xl">Agenda visual sem bagunça</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+              Veja toda a sua semana de forma limpa, identifique horários livres num relance e marque presenças com um toque.
+            </p>
+          </div>
+          <div class="phone-card rounded-2xl p-3.5 grid grid-cols-5 gap-1.5 text-center text-[11px]">
+            <div class="py-2 rounded-xl" style="background: var(--accent-soft);">
+              <p class="opacity-70">Seg</p><p class="font-bold">6</p>
+            </div>
+            <div class="py-2 rounded-xl" style="background: var(--accent-soft);">
+              <p class="opacity-70">Ter</p><p class="font-bold">5</p>
+            </div>
+            <div class="py-2 rounded-xl font-bold" style="background: var(--accent-gradient); color: var(--btn-text);">
+              <p class="opacity-85">Qua</p><p>5</p>
+            </div>
+            <div class="py-2 rounded-xl" style="background: var(--accent-soft);">
+              <p class="opacity-70">Qui</p><p class="font-bold">6</p>
+            </div>
+            <div class="py-2 rounded-xl" style="background: var(--accent-soft);">
+              <p class="opacity-70">Sex</p><p class="font-bold">4</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Encaixe rápido de reposições -->
+        <div class="md:col-span-3 glass rounded-3xl p-7 bento-card flex flex-col justify-between gap-6 reveal delay-2">
+          <div class="space-y-3">
+            <div class="w-11 h-11 rounded-2xl flex items-center justify-center" style="background: var(--warn-bg); color: var(--warn-text);">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-xl sm:text-2xl">Encaixe rápido de reposições</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+              Controle quem tem aula a repor e encontre janelas livres compatíveis na semana sem precisar rolar conversas antigas.
+            </p>
+          </div>
+          <div class="phone-card rounded-2xl p-3.5 flex items-center justify-between text-xs">
+            <div class="flex items-center gap-2.5">
+              <span class="w-2.5 h-2.5 rounded-full animate-pulse" style="background: var(--ok-text);"></span>
+              <span class="font-semibold">Janela livre: Qui • 16:00</span>
+            </div>
+            <span class="px-2.5 py-1 rounded-lg font-bold" style="background: var(--ok-bg); color: var(--ok-text);">Encaixado ✓</span>
+          </div>
+        </div>
+
+        <!-- Card 3: Financeiro sem planilhas -->
+        <div class="md:col-span-2 glass rounded-3xl p-6 bento-card flex flex-col justify-between gap-5 reveal delay-1">
+          <div class="space-y-2.5">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: var(--ok-bg); color: var(--ok-text);">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg sm:text-xl">Financeiro sem planilhas</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+              Saiba exatamente o que já entrou, o que está a receber e quem está atrasado no mês.
+            </p>
+          </div>
+          <div class="phone-card rounded-2xl p-3 space-y-2">
+            <div class="flex justify-between text-[11px] font-semibold">
+              <span style="color: var(--text-muted);">Meta do mês</span>
+              <span>86%</span>
+            </div>
+            <div class="w-full h-2 rounded-full overflow-hidden" style="background: var(--glass-border);">
+              <div class="h-full rounded-full w-[86%]" style="background: var(--accent-gradient);"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: Gestão limpa de alunos -->
+        <div class="md:col-span-2 glass rounded-3xl p-6 bento-card flex flex-col justify-between gap-5 reveal delay-2">
+          <div class="space-y-2.5">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent-1);">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg sm:text-xl">Gestão limpa de alunos</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+              Dias fixos, horários, valor do plano, dia de vencimento e contato rápido em um só lugar.
+            </p>
+          </div>
+          <div class="phone-card rounded-2xl p-3 flex items-center justify-between text-xs">
+            <div>
+              <p class="font-bold">Mariana Costa</p>
+              <p class="text-[10px]" style="color: var(--text-muted);">3x/sem • Vence dia 10</p>
+            </div>
+            <span class="px-2 py-0.5 rounded-md font-bold text-[10px]" style="background: var(--ok-bg); color: var(--ok-text);">Em dia</span>
+          </div>
+        </div>
+
+        <!-- Card 5: Lembretes e apoio na rotina -->
+        <div class="md:col-span-2 glass rounded-3xl p-6 bento-card flex flex-col justify-between gap-5 reveal delay-3">
+          <div class="space-y-2.5">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center" style="background: var(--accent-soft); color: var(--accent-1);">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+              </svg>
+            </div>
+            <h3 class="font-display font-bold text-lg sm:text-xl">Lembretes e apoio na rotina</h3>
+            <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+              Avisos de aulas e vencimentos, além de um apoio discreto para organizar seu deslocamento entre atendimentos.
+            </p>
+          </div>
+          <div class="phone-card rounded-2xl p-3 text-[11px] flex items-center justify-between">
+            <span class="font-medium">Próximo atendimento</span>
+            <span class="font-bold" style="color: var(--accent-1);">Em 15 min</span>
+          </div>
+        </div>
+
+        <!-- Card 6: 3 estilos visuais no app (clicáveis) -->
+        <div class="md:col-span-6 glass rounded-3xl p-6 sm:p-7 bento-card flex flex-col md:flex-row items-center justify-between gap-6 reveal delay-2">
+          <div class="space-y-1.5 text-center md:text-left">
+            <h3 class="font-display font-bold text-lg sm:text-xl">E ainda acompanha o seu estilo</h3>
+            <p class="text-xs sm:text-sm" style="color: var(--text-secondary);">
+              Escolha o visual que mais combina com você — clique abaixo para testar agora mesmo no site inteiro:
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-2.5">
+            <button type="button" onclick="setTheme('premium')" data-bento-theme="premium"
+                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold glass cursor-pointer transition-all">
+              <span class="w-3.5 h-3.5 rounded-full border border-black/30" style="background: linear-gradient(135deg, #F4EFE6 50%, #111113 50%);"></span>
+              Premium
+            </button>
+            <button type="button" onclick="setTheme('classico')" data-bento-theme="classico"
+                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold glass cursor-pointer transition-all">
+              <span class="w-3.5 h-3.5 rounded-full" style="background: #059669;"></span>
+              Clássico
+            </button>
+            <button type="button" onclick="setTheme('jovem')" data-bento-theme="jovem"
+                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold glass cursor-pointer transition-all">
+              <span class="w-3.5 h-3.5 rounded-full" style="background: linear-gradient(135deg, #4F46E5, #EC4899, #F97316);"></span>
+              Jovem
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. CTA FINAL EM GLASSMORPHISM
+         ====================================================================== -->
+    <section id="comecar" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-20 reveal">
+      <div class="glass-strong rounded-[2.25rem] p-8 sm:p-14 text-center space-y-6">
+        <div class="max-w-2xl mx-auto space-y-4">
+          <h2 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.85rem] leading-tight tracking-tight">
+            Sua rotina merece organização <span class="text-gradient">de verdade.</span>
+          </h2>
+          <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">
+            Deixe as planilhas e o improviso para trás. Entre agora para testar o Eu! Personal e tenha sua agenda, reposições, alunos e financeiro sempre em ordem.
+          </p>
+        </div>
+        <div class="pt-2">
+          <button type="button" onclick="openModal()" class="px-8 py-4 rounded-2xl font-bold text-sm sm:text-base btn-primary cursor-pointer inline-flex items-center gap-2">
+            Quero testar o Eu! Personal
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER LIMPO E ELEGANTE
+       ======================================================================== -->
+  <footer class="border-t mt-8" style="border-color: var(--glass-border);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5">
+        <div class="w-7 h-7 rounded-lg flex items-center justify-center font-display font-extrabold text-[11px]"
+             style="background: var(--accent-gradient); color: var(--btn-text);">
+          Eu!
+        </div>
+        <span class="font-display font-bold text-sm">Eu! <span class="text-gradient">Personal</span></span>
+      </div>
+      <p class="text-xs" style="color: var(--text-muted);">
+        © 2026 Eu! Personal. Gestão simples e inteligente para Personal Trainers.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       JAVASCRIPT: TEMAS, APP INTERATIVO, VITRINE, TILT 3D & CONTADORES
+       ======================================================================== -->
+  <script>
+    /* ------------------------------------------------------------------------
+       ESTADO DO APP INTERATIVO NO HERO
+       ------------------------------------------------------------------------ */
+    let currentTheme = 'premium';
+    let currentHeroTab = 'agenda';
+    let currentShowcase = 'agenda';
+    let studentSearchQuery = '';
+
+    const heroAgendaData = [
+      { id: 1, hora: '07:00', nome: 'Camila Souza', local: 'Studio Centro', status: 'agendada' },
+      { id: 2, hora: '08:00', nome: 'Rafael Lima', local: 'Condomínio Jardins', status: 'agendada' },
+      { id: 3, hora: '09:00', nome: 'Horário Livre', local: 'Disponível para encaixe', status: 'livre' },
+      { id: 4, hora: '10:00', nome: 'Mariana Costa', local: 'Academia Prime', status: 'agendada' },
+    ];
+
+    const heroEncaixeData = [
+      { id: 1, aluno: 'Bruno Alves', pendente: '1 aula a repor', slot: 'Qui • 16:00', encaixado: false },
+      { id: 2, aluno: 'Carla Mendes', pendente: '1 aula a repor', slot: 'Sex • 14:00', encaixado: false },
+    ];
+
+    const heroAlunosData = [
+      { nome: 'Camila Souza', plano: '3x/sem • Seg/Qua/Sex', venc: 'Vence dia 05', pago: true },
+      { nome: 'Rafael Lima', plano: '2x/sem • Ter/Qui', venc: 'Vence dia 10', pago: true },
+      { nome: 'Bruno Alves', plano: '3x/sem • Seg/Qua/Sex', venc: 'Vence dia 12', pago: false },
+      { nome: 'Mariana Costa', plano: '2x/sem • Ter/Qui', venc: 'Vence dia 15', pago: true },
+    ];
+
+    const heroFinanceiroData = [
+      { id: 1, nome: 'Bruno Alves', valor: 680, venc: 'Vence hoje', pago: false },
+      { id: 2, nome: 'Camila Souza', valor: 720, venc: 'Pago dia 05', pago: true },
+      { id: 3, nome: 'Rafael Lima', valor: 540, venc: 'Pago dia 10', pago: true },
+    ];
+
+    /* ------------------------------------------------------------------------
+       1. SISTEMA DE TEMAS (Premium | Clássico | Jovem)
+       ------------------------------------------------------------------------ */
+    function setTheme(theme) {
+      currentTheme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+
+      const syncButtons = (selector, attr) => {
+        document.querySelectorAll(selector).forEach((btn) => {
+          const active = btn.getAttribute(attr) === theme;
+          if (active) {
+            btn.style.background = 'var(--accent-gradient)';
+            btn.style.color = 'var(--btn-text)';
+            btn.style.borderColor = 'transparent';
+          } else {
+            btn.style.background = 'transparent';
+            btn.style.color = 'var(--text-secondary)';
+            btn.style.borderColor = 'var(--glass-border)';
+          }
+        });
+      };
+
+      syncButtons('[data-nav-theme]', 'data-nav-theme');
+      syncButtons('[data-showcase-theme]', 'data-showcase-theme');
+      syncButtons('[data-bento-theme]', 'data-bento-theme');
+
+      renderHeroPhone();
+      renderShowcase(currentShowcase, false);
+    }
+
+    /* ------------------------------------------------------------------------
+       2. HERO SMARTPHONE INTERATIVO
+       ------------------------------------------------------------------------ */
+    function setHeroTab(tab) {
+      currentHeroTab = tab;
+      renderHeroPhone();
+    }
+
+    function toggleAgendaStatus(id, nextStatus) {
+      const item = heroAgendaData.find((x) => x.id === id);
+      if (item) {
+        item.status = item.status === nextStatus ? 'agendada' : nextStatus;
+        renderHeroPhone();
+      }
+    }
+
+    function confirmarEncaixe(id) {
+      const item = heroEncaixeData.find((x) => x.id === id);
+      if (item) {
+        item.encaixado = true;
+        renderHeroPhone();
+      }
+    }
+
+    function darBaixaPagamento(id) {
+      const item = heroFinanceiroData.find((x) => x.id === id);
+      if (item) {
+        item.pago = true;
+        item.venc = 'Pago agora';
+        renderHeroPhone();
+      }
+    }
+
+    function filtrarAlunos(val) {
+      studentSearchQuery = val.toLowerCase();
+      renderHeroPhone(true);
+    }
+
+    function renderHeroPhone(keepFocus = false) {
+      const el = document.getElementById('heroPhoneContent');
+      if (!el) return;
+
+      document.querySelectorAll('[data-hero-tab]').forEach((btn) => {
+        const active = btn.getAttribute('data-hero-tab') === currentHeroTab;
+        btn.style.color = active ? 'var(--accent-1)' : 'var(--text-muted)';
+        btn.style.background = active ? 'var(--accent-soft)' : 'transparent';
+      });
+
+      if (currentHeroTab === 'agenda') {
+        el.innerHTML = `
+          <div class="flex items-center justify-between pt-1">
+            <div>
+              <p class="text-[10px] font-medium" style="color: var(--text-muted);">Quarta-feira</p>
+              <h4 class="font-display font-bold text-base">Agenda de Hoje</h4>
+            </div>
+            <span class="text-[10px] font-bold px-2.5 py-1 rounded-full" style="background: var(--accent-soft); color: var(--accent-1);">3 aulas</span>
+          </div>
+          <div class="space-y-2 pt-1">
+            ${heroAgendaData.map((a) => {
+              if (a.status === 'livre') {
+                return `
+                  <div class="rounded-2xl p-3 border border-dashed flex items-center justify-between" style="border-color: var(--glass-border-hover);">
+                    <div>
+                      <p class="text-xs font-bold">${a.hora} • ${a.nome}</p>
+                      <p class="text-[10px]" style="color: var(--text-muted);">${a.local}</p>
+                    </div>
+                    <button type="button" onclick="setHeroTab('encaixe')" class="text-[10px] font-bold px-2.5 py-1 rounded-lg cursor-pointer" style="background: var(--accent-soft); color: var(--accent-1);">Encaixar</button>
+                  </div>
+                `;
+              }
+              const isDone = a.status === 'concluida';
+              const isRemarc = a.status === 'remarcada';
+              return `
+                <div class="phone-card rounded-2xl p-3 space-y-2">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <p class="text-xs font-bold ${isDone ? 'line-through opacity-60' : ''}">${a.hora} • ${a.nome}</p>
+                      <p class="text-[10px]" style="color: var(--text-muted);">${a.local}</p>
+                    </div>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-md"
+                          style="background: ${isDone ? 'var(--ok-bg)' : isRemarc ? 'var(--warn-bg)' : 'var(--accent-soft)'}; color: ${isDone ? 'var(--ok-text)' : isRemarc ? 'var(--warn-text)' : 'var(--accent-1)'};">
+                      ${isDone ? 'Concluída ✓' : isRemarc ? 'Remarcar' : 'Confirmada'}
+                    </span>
+                  </div>
+                  <div class="flex gap-1.5">
+                    <button type="button" onclick="toggleAgendaStatus(${a.id}, 'concluida')" class="flex-1 py-1 rounded-lg text-[10px] font-semibold cursor-pointer transition-all"
+                            style="background: ${isDone ? 'var(--ok-bg)' : 'var(--accent-soft)'}; color: ${isDone ? 'var(--ok-text)' : 'var(--text-primary)'};">
+                      ${isDone ? '✓ Concluída' : 'Concluir'}
+                    </button>
+                    <button type="button" onclick="toggleAgendaStatus(${a.id}, 'remarcada')" class="flex-1 py-1 rounded-lg text-[10px] font-semibold cursor-pointer transition-all"
+                            style="background: var(--warn-bg); color: var(--warn-text);">
+                      Remarcar
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (currentHeroTab === 'encaixe') {
+        el.innerHTML = `
+          <div class="flex items-center justify-between pt-1">
+            <div>
+              <p class="text-[10px] font-medium" style="color: var(--text-muted);">Reposições pendentes</p>
+              <h4 class="font-display font-bold text-base">Encaixe Inteligente</h4>
+            </div>
+            <span class="text-[10px] font-bold px-2.5 py-1 rounded-full" style="background: var(--warn-bg); color: var(--warn-text);">2 pendentes</span>
+          </div>
+          <div class="space-y-2.5 pt-1">
+            ${heroEncaixeData.map((e) => `
+              <div class="phone-card rounded-2xl p-3.5 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <div>
+                    <p class="text-xs font-bold">${e.aluno}</p>
+                    <p class="text-[10px]" style="color: var(--text-muted);">${e.pendente}</p>
+                  </div>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-md" style="background: var(--accent-soft); color: var(--accent-1);">${e.slot}</span>
+                </div>
+                ${e.encaixado
+                  ? `<div class="py-1.5 rounded-xl text-center text-[11px] font-bold showcase-fade" style="background: var(--ok-bg); color: var(--ok-text);">✓ Encaixado em ${e.slot}</div>`
+                  : `<button type="button" onclick="confirmarEncaixe(${e.id})" class="w-full py-1.5 rounded-xl text-[11px] font-bold btn-primary cursor-pointer">Encaixar agora</button>`
+                }
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (currentHeroTab === 'alunos') {
+        const filtered = heroAlunosData.filter((a) => a.nome.toLowerCase().includes(studentSearchQuery));
+        el.innerHTML = `
+          <div class="pt-1 space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="font-display font-bold text-base">Meus Alunos</h4>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full" style="background: var(--accent-soft); color: var(--accent-1);">${filtered.length} ativos</span>
+            </div>
+            <input id="heroStudentSearch" type="text" value="${studentSearchQuery}" oninput="filtrarAlunos(this.value)" placeholder="Buscar aluno..."
+                   class="w-full px-3 py-2 rounded-xl text-xs phone-card focus:outline-none" style="color: var(--text-primary);" />
+          </div>
+          <div class="space-y-2 pt-1">
+            ${filtered.map((a) => `
+              <div class="phone-card rounded-2xl p-3 flex items-center justify-between gap-2">
+                <div>
+                  <p class="text-xs font-bold">${a.nome}</p>
+                  <p class="text-[10px]" style="color: var(--text-muted);">${a.plano}</p>
+                  <p class="text-[10px] font-medium" style="color: var(--text-secondary);">${a.venc}</p>
+                </div>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md shrink-0"
+                      style="background: ${a.pago ? 'var(--ok-bg)' : 'var(--warn-bg)'}; color: ${a.pago ? 'var(--ok-text)' : 'var(--warn-text)'};">
+                  ${a.pago ? 'Em dia' : 'Pendente'}
+                </span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        if (keepFocus) {
+          const inp = document.getElementById('heroStudentSearch');
+          if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+        }
+      } else if (currentHeroTab === 'financeiro') {
+        const recebido = heroFinanceiroData.filter((f) => f.pago).reduce((acc, f) => acc + f.valor, 0) + 7900;
+        const total = heroFinanceiroData.reduce((acc, f) => acc + f.valor, 0) + 7900;
+        const pendente = total - recebido;
+        const pct = Math.round((recebido / total) * 100);
+
+        el.innerHTML = `
+          <div class="flex items-center justify-between pt-1">
+            <div>
+              <p class="text-[10px] font-medium" style="color: var(--text-muted);">Resumo Mensal</p>
+              <h4 class="font-display font-bold text-base">Financeiro</h4>
+            </div>
+            <span class="text-[10px] font-bold px-2.5 py-1 rounded-full" style="background: var(--ok-bg); color: var(--ok-text);">${pct}% recebido</span>
+          </div>
+          <div class="phone-card rounded-2xl p-3.5 space-y-2.5">
+            <div class="flex justify-between">
+              <div>
+                <p class="text-[10px]" style="color: var(--text-muted);">Recebido</p>
+                <p class="font-display font-extrabold text-lg">R$ ${recebido.toLocaleString('pt-BR')}</p>
+              </div>
+              <div class="text-right">
+                <p class="text-[10px]" style="color: var(--text-muted);">A receber</p>
+                <p class="font-display font-bold text-sm">R$ ${pendente.toLocaleString('pt-BR')}</p>
+              </div>
+            </div>
+            <div class="w-full h-2 rounded-full overflow-hidden" style="background: var(--glass-border);">
+              <div class="h-full rounded-full transition-all duration-500" style="width: ${pct}%; background: var(--accent-gradient);"></div>
+            </div>
+          </div>
+          <div class="space-y-2">
+            ${heroFinanceiroData.map((f) => `
+              <div class="phone-card rounded-2xl p-3 flex items-center justify-between gap-2">
+                <div>
+                  <p class="text-xs font-bold">${f.nome}</p>
+                  <p class="text-[10px]" style="color: var(--text-muted);">${f.venc} • R$ ${f.valor}</p>
+                </div>
+                ${f.pago
+                  ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-md" style="background: var(--ok-bg); color: var(--ok-text);">Pago ✓</span>`
+                  : `<button type="button" onclick="darBaixaPagamento(${f.id})" class="text-[10px] font-bold px-2.5 py-1 rounded-lg btn-primary cursor-pointer">Marcar pago</button>`
+                }
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+    }
+
+    /* ------------------------------------------------------------------------
+       3. VITRINE INTERATIVA DE 5 TELAS DO APP
+       ------------------------------------------------------------------------ */
+    const SHOWCASE_DATA = {
+      agenda: {
+        badge: 'Agenda Inteligente',
+        title: 'Sua semana inteira visível em um único relance',
+        desc: 'Alterne entre dias com fluidez, veja presenças, faltas e reposições marcadas e nunca mais corra o risco de agendar dois alunos no mesmo horário.',
+        tags: ['Visão diária e semanal', 'Status de presença e falta', 'Zero choque de horários'],
+        render: () => `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-xs font-medium" style="color: var(--text-muted);">Semana • 12 a 16 Mai</p>
+                <h4 class="font-display font-bold text-lg">Agenda Semanal</h4>
+              </div>
+              <span class="text-xs font-bold px-3 py-1 rounded-full" style="background: var(--accent-soft); color: var(--accent-1);">26 aulas</span>
+            </div>
+            <div class="grid grid-cols-5 gap-2 text-center text-xs">
+              ${['Seg 12', 'Ter 13', 'Qua 14', 'Qui 15', 'Sex 16'].map((d, i) => `
+                <div class="py-2 rounded-xl font-semibold" style="${i === 2 ? 'background: var(--accent-gradient); color: var(--btn-text);' : 'background: var(--accent-soft);'}">${d}</div>
+              `).join('')}
+            </div>
+            <div class="space-y-2.5">
+              <div class="glass rounded-2xl p-3.5 flex items-center justify-between">
+                <div><p class="text-sm font-bold">07:00 — Camila Souza</p><p class="text-xs" style="color: var(--text-muted);">Horário fixo • Studio Centro</p></div>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-lg" style="background: var(--ok-bg); color: var(--ok-text);">Presente</span>
+              </div>
+              <div class="glass rounded-2xl p-3.5 flex items-center justify-between">
+                <div><p class="text-sm font-bold">08:00 — Bruno Alves</p><p class="text-xs" style="color: var(--text-muted);">Reposição de segunda-feira</p></div>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-lg" style="background: var(--warn-bg); color: var(--warn-text);">Reposição</span>
+              </div>
+              <div class="glass rounded-2xl p-3.5 flex items-center justify-between">
+                <div><p class="text-sm font-bold">10:00 — Mariana Costa</p><p class="text-xs" style="color: var(--text-muted);">Horário fixo • Academia Prime</p></div>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-lg" style="background: var(--accent-soft); color: var(--accent-1);">Agendada</span>
+              </div>
+            </div>
+          </div>
+        `,
+      },
+      reposicao: {
+        badge: 'Reposição & Encaixe',
+        title: 'Nenhuma aula desmarcada se perde no WhatsApp',
+        desc: 'Quando um aluno desmarca, o app registra o motivo, mantém o saldo de reposições atualizado e mostra exatamente onde há espaço livre para encaixar.',
+        tags: ['Saldo de reposições', 'Motivo registrado', 'Janelas livres na semana'],
+        render: () => `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 class="font-display font-bold text-lg">Central de Reposições</h4>
+              <span class="text-xs font-bold px-3 py-1 rounded-full" style="background: var(--warn-bg); color: var(--warn-text);">2 pendentes</span>
+            </div>
+            <div class="glass rounded-2xl p-4 space-y-2">
+              <div class="flex justify-between items-center">
+                <p class="text-sm font-bold">Bruno Alves</p>
+                <span class="text-xs font-bold px-2 py-0.5 rounded-md" style="background: var(--warn-bg); color: var(--warn-text);">1 aula a repor</span>
+              </div>
+              <p class="text-xs" style="color: var(--text-muted);">Motivo: Viagem a trabalho (Seg 12/05)</p>
+              <div class="pt-2 flex items-center justify-between border-t" style="border-color: var(--glass-border);">
+                <span class="text-xs font-semibold">Sugestão livre: Qui • 16:00</span>
+                <span class="text-xs font-bold px-3 py-1 rounded-lg" style="background: var(--accent-gradient); color: var(--btn-text);">Encaixar</span>
+              </div>
+            </div>
+            <div class="glass rounded-2xl p-4 space-y-2">
+              <div class="flex justify-between items-center">
+                <p class="text-sm font-bold">Carla Mendes</p>
+                <span class="text-xs font-bold px-2 py-0.5 rounded-md" style="background: var(--ok-bg); color: var(--ok-text);">Remarcada ✓</span>
+              </div>
+              <p class="text-xs" style="color: var(--text-muted);">Nova data definida: Sex 16/05 às 14:00</p>
+            </div>
+          </div>
+        `,
+      },
+      alunos: {
+        badge: 'Cadastro de Alunos',
+        title: 'Dados administrativos organizados em uma ficha limpa',
+        desc: 'Consulte dias e horários fixos, valor do plano, data de vencimento, contato rápido e situação financeira de cada aluno em segundos.',
+        tags: ['Dias e horários fixos', 'Plano e vencimento', 'Status financeiro claro'],
+        render: () => `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl flex items-center justify-center font-display font-bold text-sm" style="background: var(--accent-gradient); color: var(--btn-text);">CS</div>
+                <div>
+                  <h4 class="font-display font-bold text-base">Camila Souza</h4>
+                  <p class="text-xs" style="color: var(--text-muted);">Aluna ativa • Plano Mensal</p>
+                </div>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full" style="background: var(--ok-bg); color: var(--ok-text);">Em dia</span>
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="glass rounded-2xl p-3">
+                <p style="color: var(--text-muted);">Dias Fixos</p>
+                <p class="font-bold mt-1">Seg · Qua · Sex</p>
+              </div>
+              <div class="glass rounded-2xl p-3">
+                <p style="color: var(--text-muted);">Horário</p>
+                <p class="font-bold mt-1">07:00 — 08:00</p>
+              </div>
+              <div class="glass rounded-2xl p-3">
+                <p style="color: var(--text-muted);">Valor do Plano</p>
+                <p class="font-bold mt-1">R$ 720 / mês</p>
+              </div>
+              <div class="glass rounded-2xl p-3">
+                <p style="color: var(--text-muted);">Vencimento</p>
+                <p class="font-bold mt-1">Todo dia 05</p>
+              </div>
+            </div>
+          </div>
+        `,
+      },
+      financeiro: {
+        badge: 'Financeiro Descomplicado',
+        title: 'Previsibilidade real do seu mês sem abrir planilhas',
+        desc: 'Acompanhe o faturamento recebido, os valores a receber e filtre rapidamente quem já pagou ou está pendente.',
+        tags: ['Recebido vs. A receber', 'Filtros rápidos', 'Previsão mensal'],
+        render: () => `
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-xs" style="color: var(--text-muted);">Faturamento de Maio</p>
+                <h4 class="font-display font-extrabold text-2xl">R$ 10.480</h4>
+              </div>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full" style="background: var(--ok-bg); color: var(--ok-text);">+12% vs. Abr</span>
+            </div>
+            <div class="glass rounded-2xl p-4">
+              <div class="flex items-end justify-between gap-2.5 h-28 pt-2">
+                ${[
+                  { m: 'Jan', h: '62%' }, { m: 'Fev', h: '70%' }, { m: 'Mar', h: '78%' },
+                  { m: 'Abr', h: '84%' }, { m: 'Mai', h: '96%' }
+                ].map((b, i) => `
+                  <div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
+                    <div class="w-full rounded-t-xl bar-anim" style="height: ${b.h}; background: ${i === 4 ? 'var(--accent-gradient)' : 'var(--accent-soft)'};"></div>
+                    <span class="text-[10px] font-semibold" style="color: var(--text-muted);">${b.m}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-center text-xs">
+              <div class="glass rounded-xl p-2.5"><p class="text-[10px]" style="color: var(--text-muted);">Recebido</p><p class="font-bold">R$ 9.120</p></div>
+              <div class="glass rounded-xl p-2.5"><p class="text-[10px]" style="color: var(--text-muted);">A receber</p><p class="font-bold">R$ 1.360</p></div>
+              <div class="glass rounded-xl p-2.5"><p class="text-[10px]" style="color: var(--text-muted);">Atrasado</p><p class="font-bold" style="color: var(--bad-text);">R$ 0</p></div>
+            </div>
+          </div>
+        `,
+      },
+      rotina: {
+        badge: 'Rotina & Deslocamento',
+        title: 'Lembretes pontuais e organização entre atendimentos',
+        desc: 'Receba avisos de aulas e vencimentos e visualize de forma discreta o intervalo entre locais de atendimento para manter sua agenda sempre pontual.',
+        tags: ['Lembretes de aula', 'Avisos de vencimento', 'Apoio entre locais'],
+        render: () => `
+          <div class="space-y-3.5">
+            <h4 class="font-display font-bold text-lg">Sua Rotina Hoje</h4>
+            <div class="glass rounded-2xl p-3.5 flex items-center justify-between">
+              <div>
+                <p class="text-xs font-bold">Lembrete de vencimento</p>
+                <p class="text-[11px]" style="color: var(--text-muted);">Bruno Alves • Mensalidade vence hoje</p>
+              </div>
+              <span class="text-[10px] font-bold px-2 py-1 rounded-lg" style="background: var(--warn-bg); color: var(--warn-text);">Hoje</span>
+            </div>
+            <div class="glass rounded-2xl p-3.5 space-y-2">
+              <p class="text-xs font-bold">Intervalo entre atendimentos</p>
+              <div class="flex items-center justify-between text-xs">
+                <span style="color: var(--text-secondary);">Studio Centro → Cond. Jardins</span>
+                <span class="font-bold px-2 py-0.5 rounded-md" style="background: var(--accent-soft); color: var(--accent-1);">~12 min</span>
+              </div>
+              <p class="text-[11px]" style="color: var(--text-muted);">Folga confortável de 18 min antes das 08:30.</p>
+            </div>
+          </div>
+        `,
+      },
+    };
+
+    function setShowcase(key) {
+      currentShowcase = key;
+      renderShowcase(key, true);
+    }
+
+    function renderShowcase(key, animate = true) {
+      const data = SHOWCASE_DATA[key];
+      const infoEl = document.getElementById('showcaseInfo');
+      const mockEl = document.getElementById('showcaseMockup');
+      if (!infoEl || !mockEl) return;
+
+      document.querySelectorAll('[data-showcase-tab]').forEach((btn) => {
+        const active = btn.getAttribute('data-showcase-tab') === key;
+        if (active) {
+          btn.style.background = 'var(--accent-gradient)';
+          btn.style.color = 'var(--btn-text)';
+          btn.style.borderColor = 'transparent';
+        } else {
+          btn.style.background = 'var(--glass-bg)';
+          btn.style.color = 'var(--text-primary)';
+          btn.style.borderColor = 'var(--glass-border)';
+        }
+      });
+
+      infoEl.innerHTML = `
+        <div class="${animate ? 'showcase-fade' : ''} space-y-4">
+          <span class="inline-block text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full"
+                style="background: var(--accent-soft); color: var(--accent-1);">${data.badge}</span>
+          <h3 class="font-display font-bold text-2xl sm:text-3xl leading-tight">${data.title}</h3>
+          <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">${data.desc}</p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            ${data.tags.map((t) => `<span class="text-xs font-semibold px-3 py-1.5 rounded-xl glass">${t}</span>`).join('')}
+          </div>
+        </div>
+      `;
+
+      mockEl.innerHTML = `<div class="${animate ? 'showcase-fade' : ''}">${data.render()}</div>`;
+    }
+
+    /* ------------------------------------------------------------------------
+       4. CURSOR SPOTLIGHT & 3D PERSPECTIVE TILT NOS CARDS BENTO
+       ------------------------------------------------------------------------ */
+    document.querySelectorAll('.bento-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+
+        const rotateX = ((y / rect.height) - 0.5) * -5;
+        const rotateY = ((x / rect.width) - 0.5) * 5;
+        card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+      });
+    });
+
+    /* ------------------------------------------------------------------------
+       5. SCROLL REVEAL & CONTADORES ANIMADOS (INTERSECTION OBSERVER)
+       ------------------------------------------------------------------------ */
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            entry.target.querySelectorAll('.counter').forEach(animateCounter);
+          }
+        });
+      },
+      { threshold: 0.14 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+    function animateCounter(el) {
+      if (el.dataset.done) return;
+      el.dataset.done = '1';
+      const target = Number(el.dataset.target);
+      const prefix = el.dataset.prefix || '';
+      const suffix = el.dataset.suffix || '';
+      if (target === 0) { el.textContent = `${prefix}0${suffix}`; return; }
+
+      const duration = 900;
+      const start = performance.now();
+      function step(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = `${prefix}${Math.round(target * eased)}${suffix}`;
+        if (progress < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    /* ------------------------------------------------------------------------
+       6. REDIRECIONAMENTO PARA LOGIN DO APP & MENU MOBILE
+       ------------------------------------------------------------------------ */
+    const APP_LOGIN_URL = 'https://eu-personal.vercel.app'; // Altere aqui se sua tela de login usar outro caminho (ex.: https://eu-personal.vercel.app/login)
+
+    function openModal() {
+      window.location.assign(APP_LOGIN_URL);
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    document.getElementById('mobileMenuBtn').addEventListener('click', toggleMobileMenu);
+
+    // Inicialização no tema padrão Premium (Champagne com Preto)
+    setTheme('premium');
+  </script>
+</body>
+</html>
